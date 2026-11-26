@@ -18,7 +18,12 @@ export function poolOptions(databaseUrl, production) {
 export async function connectDatabase({ databaseUrl, dataDir, production = false }) {
   if (databaseUrl) {
     const pool = new pg.Pool(poolOptions(databaseUrl, production));
-    await pool.query('SELECT 1');
+    try {
+      await pool.query('SELECT 1');
+    } catch (error) {
+      await pool.end();
+      throw error;
+    }
     return {
       kind: 'postgres',
       query: (sql, params) => pool.query(sql, params),

@@ -12,7 +12,8 @@ async function check(directory) {
   }
 }
 await check('server');
+await check('api');
 await check('scripts');
 await check('shared');
 await check('tests');
-console.log('Sintaxe de server, scripts, shared e tests verificada.');
+console.log('Sintaxe de api, server, scripts, shared e tests verificada.');

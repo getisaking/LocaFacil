@@ -7,3 +7,4 @@ dist/
 ACESSO-LOCAL.md
 *.log
 coverage/
+.vercel/
