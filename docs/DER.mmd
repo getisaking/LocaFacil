@@ -1,0 +1,43 @@
+erDiagram
+    USUARIOS ||--o{ LOCACOES : realiza
+    CATEGORIAS ||--o{ VEICULOS : classifica
+    VEICULOS ||--o{ LOCACOES : possui
+
+    USUARIOS {
+        integer id PK
+        varchar nome
+        varchar email UK "Unico sem distinguir maiusculas"
+        varchar senha_hash
+        varchar telefone "Opcional"
+        varchar perfil "cliente ou admin"
+        integer versao_token "Revogacao de sessoes"
+        timestamptz criado_em
+    }
+    CATEGORIAS {
+        integer id PK
+        varchar nome UK "Unico sem distinguir maiusculas"
+        varchar descricao "Opcional"
+    }
+    VEICULOS {
+        integer id PK
+        integer categoria_id FK
+        varchar placa UK
+        varchar marca
+        varchar modelo
+        smallint ano
+        varchar foto_id "Biblioteca local de fotos"
+        varchar cor
+        numeric valor_diaria
+        varchar status_operacional "ativo, manutencao ou inativo"
+        timestamptz criado_em
+    }
+    LOCACOES {
+        integer id PK
+        integer usuario_id FK
+        integer veiculo_id FK
+        date data_inicio
+        date data_fim
+        numeric valor_diaria_contratada
+        varchar status "reservada, em_andamento, concluida ou cancelada"
+        timestamptz criado_em
+    }

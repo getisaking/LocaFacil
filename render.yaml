@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: locafacil
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_ONE_PROXY
+        value: "true"
+      - key: AUTO_MIGRATE
+        value: "true"
+      - key: SEED_DEMO
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        # URL externa com certificado confiável. Liberar somente os IPs de saída do serviço no banco.
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: locafacil-db
+    plan: free
+    databaseName: locafacil
+    user: locafacil
+    ipAllowList: []
